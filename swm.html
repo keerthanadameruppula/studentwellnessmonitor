@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Wellness Monitor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #00695c;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #container {
+      width: 90%;
+      max-width: 900px;
+      margin: 20px auto;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #00695c;
+    }
+    .mood-btn {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .happy { background: #66bb6a; color: white; }
+    .neutral { background: #ffa726; color: white; }
+    .sad { background: #ef5350; color: white; }
+    progress {
+      width: 100%;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>🌱 Student Wellness Monitor</header>
+
+<div id="container">
+
+  <div class="card">
+    <h3>😀 Daily Mood Check-in</h3>
+    <button class="mood-btn happy" onclick="logMood('Happy')">Happy</button>
+    <button class="mood-btn neutral" onclick="logMood('Neutral')">Neutral</button>
+    <button class="mood-btn sad" onclick="logMood('Sad')">Sad</button>
+    <p id="mood-status">Your mood today: Not recorded</p>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Sentiment Analysis</h3>
+    <textarea id="mood-text" rows="3" style="width:100%;" placeholder="Describe your feelings..."></textarea><br><br>
+    <button onclick="analyzeMood()">Analyze</button>
+    <p id="analysis-result">No analysis yet.</p>
+  </div>
+
+  <div class="card">
+    <h3>📊 Wellness Progress</h3>
+    <p>Weekly Check-ins Completed:</p>
+    <progress id="progress-bar" value="3" max="7"></progress>
+    <p id="progress-label">3 of 7 days</p>
+  </div>
+
+  <div class="card">
+    <h3>✨ Personalized Recommendations</h3>
+    <ul id="recommendations">
+      <li>Take a 10-minute walk</li>
+      <li>Practice deep breathing</li>
+      <li>Write down 3 things you’re grateful for</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  function logMood(mood) {
+    document.getElementById('mood-status').innerText = "Your mood today: " + mood;
+  }
+
+  function analyzeMood() {
+    const text = document.getElementById('mood-text').value.toLowerCase();
+    let result = "Neutral mood detected.";
+    if (text.includes("happy") || text.includes("excited") || text.includes("good")) {
+      result = "Positive mood detected 😊";
+    } else if (text.includes("sad") || text.includes("tired") || text.includes("bad")) {
+      result = "Negative mood detected 😔";
+    }
+    document.getElementById('analysis-result').innerText = result;
+  }
+</script>
+
+</body>
+</html>
